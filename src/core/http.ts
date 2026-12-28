@@ -21,10 +21,14 @@ export interface RequestOptions {
 /**
  * Client HTTP minimal partagé par les API FlorAccess et Econoris.
  * Les deux serveurs renvoient leurs erreurs sous forme de chaîne JSON (ex: "Invalid token").
+ * @param getBaseUrl Gives the address of the server, read on each request: the user can change it
  */
-export function createApiClient(baseUrl: string) {
+export function createApiClient(getBaseUrl: () => Promise<string>) {
   return {
     async request<T>(endpoint: string, { method = 'GET', body, authenticated = false }: RequestOptions = {}): Promise<T> {
+      /* Before the token: when the servers change in between, the token is already gone */
+      const baseUrl = await getBaseUrl();
+
       const headers = new Headers({ Accept: 'application/json' });
       if (body !== undefined) {
         headers.set('Content-Type', 'application/json');

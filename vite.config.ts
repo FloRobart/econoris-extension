@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: 'popup.html',
+        options: 'options.html',
         /* Content script : doit rester sans import pour être émis en un seul fichier autonome */
         content: 'src/content/econoris-sync.ts'
       },

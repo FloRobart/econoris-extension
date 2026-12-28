@@ -1,0 +1,52 @@
+/* The options page opens in a tab: it uses the colors and the fields of the popup, in a wider column */
+.options-page {
+  width: auto;
+  padding: 40px 18px;
+}
+
+.options-page main {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.options-page h1 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.options-page .intro {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+  margin-bottom: 28px;
+}
+
+.options-page .outline-box input[type="text"] {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 0;
+}
+
+.options-page .field-help {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 4px 14px 0 14px;
+}
+
+.options-page .logout-notice {
+  border: 1px solid var(--accent-gold);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.options-page .logout-notice.hidden {
+  display: none;
+}
+
+.options-page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

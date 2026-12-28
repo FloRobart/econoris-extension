@@ -1,5 +1,5 @@
-import { CONFIG } from '../config/config';
 import { createApiClient } from './http';
+import { ServersService } from './servers';
 
 /* API d'authentification FlorAccess */
-export const AuthApiClient = createApiClient(CONFIG.AUTH_API_URL);
+export const AuthApiClient = createApiClient(async () => (await ServersService.getServers()).authApiUrl);
