@@ -62,7 +62,7 @@ npm run build    # vérification TypeScript + build de production
 Charger l'extension :
 
 - **Chrome** : `chrome://extensions` → activer le *mode développeur* → *Charger l'extension non empaquetée* → choisir `dist/`.
-- **Firefox** (≥ 140) : `about:debugging#/runtime/this-firefox` → *Charger un module complémentaire temporaire* → choisir `dist/manifest.json`.
+- **Firefox** (≥ 142) : `about:debugging#/runtime/this-firefox` → *Charger un module complémentaire temporaire* → choisir `dist/manifest.json`.
 
 ## Publier une nouvelle version
 
