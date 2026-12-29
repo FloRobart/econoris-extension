@@ -1,14 +1,18 @@
 export const CONFIG = {
-  /* URLs sans "/" final : les endpoints commencent tous par "/" */
-  DATA_API_URL: 'https://api.econoris.fr',
-  AUTH_API_URL: 'https://api.floraccess.florobart.fr',
+  /* Used until the user chooses other servers (see ServersService). Without "/" at the end: the
+     endpoints all start with "/" */
+  DEFAULT_SERVERS: {
+    authApiUrl: 'https://api.floraccess.florobart.fr',
+    dataApiUrl: 'https://api.econoris.fr'
+  },
 
-  /* Site web Econoris (application Flutter) dont on peut récupérer la session */
+  /* Site web Econoris (application Flutter) dont on peut récupérer la session, avec les serveurs par défaut */
   WEB_APP_URL: 'https://app.econoris.fr',
 
-  /* Clés de stockage de l'extension (les deux premières sont dupliquées dans src/content/econoris-sync.ts) */
+  /* Clés de stockage de l'extension (les trois premières sont dupliquées dans src/content/econoris-sync.ts) */
   TOKEN_STORAGE_KEY: 'econoris_token',
   WEB_SYNC_AFTER_STORAGE_KEY: 'econoris_web_sync_after',
+  CUSTOM_SERVERS_STORAGE_KEY: 'econoris_custom_servers',
   PENDING_LOGIN_STORAGE_KEY: 'econoris_pending_login',
   CATEGORIES_CACHE_STORAGE_KEY: 'econoris_categories_cache',
   RECENT_CATEGORIES_STORAGE_KEY: 'econoris_recent_categories',

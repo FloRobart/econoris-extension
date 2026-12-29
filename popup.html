@@ -107,7 +107,13 @@
       <button type="submit" class="btn-primary">Se connecter / S'inscrire</button>
     </form>
 
-    <p class="hint">Déjà connecté sur <a href="https://app.econoris.fr" target="_blank" rel="noopener">app.econoris.fr</a> ? Ouvrez le site : l'extension récupérera automatiquement votre session.</p>
+    <!-- L'un ou l'autre : la session du site vient des serveurs par défaut -->
+    <p class="hint" id="web-session-hint">Déjà connecté sur <a href="https://app.econoris.fr" target="_blank" rel="noopener">app.econoris.fr</a> ? Ouvrez le site : l'extension récupérera automatiquement votre session.</p>
+    <p class="hint hidden" id="custom-server-hint">Serveur utilisé : <strong id="custom-server-host"></strong></p>
+
+    <div class="link-actions">
+      <button type="button" class="btn-link" id="btn-servers">Serveur personnalisé</button>
+    </div>
   </section>
 
   <!-- VUE 3 : CODE DE VÉRIFICATION -->
@@ -128,7 +134,7 @@
       <button type="submit" class="btn-primary btn-narrow">Vérifier</button>
     </form>
 
-    <div class="verify-actions">
+    <div class="link-actions">
       <button type="button" class="btn-link" id="btn-resend-code">Renvoyer le code</button>
       <button type="button" class="btn-link" id="btn-change-email">Changer d'email</button>
     </div>

@@ -496,7 +496,7 @@ body {
   color: var(--accent-green);
 }
 
-.verify-actions {
+.link-actions {
   display: flex;
   justify-content: center;
   gap: 18px;
@@ -509,6 +509,10 @@ body {
   text-align: center;
   line-height: 1.35;
   margin-top: 14px;
+}
+
+.hint.hidden {
+  display: none;
 }
 
 .hint a {

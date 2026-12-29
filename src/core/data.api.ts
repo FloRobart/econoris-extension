@@ -1,5 +1,5 @@
-import { CONFIG } from '../config/config';
 import { createApiClient } from './http';
+import { ServersService } from './servers';
 
 /* API de données Econoris */
-export const DataApiClient = createApiClient(CONFIG.DATA_API_URL);
+export const DataApiClient = createApiClient(async () => (await ServersService.getServers()).dataApiUrl);

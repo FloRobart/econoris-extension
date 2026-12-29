@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serveurs – Econoris</title>
+  <link rel="icon" href="icons/logo-32.png">
+</head>
+<body class="options-page">
+  <main>
+    <h1>Serveurs</h1>
+    <p class="intro">
+      Econoris est un logiciel libre : vous pouvez utiliser vos propres serveurs au lieu des serveurs par défaut.
+      Sans serveur personnel, il n'y a rien à modifier ici.
+    </p>
+
+    <form id="form-servers" class="form-body">
+      <div>
+        <div class="input-container outline-box">
+          <label for="auth-api-url">API d'authentification (FlorAccess)</label>
+          <input type="text" inputmode="url" id="auth-api-url" title="Adresse de l'API d'authentification"
+                 aria-describedby="auth-api-default" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        </div>
+        <p class="field-help" id="auth-api-default"></p>
+      </div>
+
+      <div>
+        <div class="input-container outline-box">
+          <label for="data-api-url">API Econoris</label>
+          <input type="text" inputmode="url" id="data-api-url" title="Adresse de l'API Econoris"
+                 aria-describedby="data-api-default" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        </div>
+        <p class="field-help" id="data-api-default"></p>
+      </div>
+
+      <p class="logout-notice hidden" id="logout-notice" role="status">
+        Votre compte et vos données sont sur les serveurs actuels : vous serez déconnecté, et il faudra vous connecter
+        avec un compte des nouveaux serveurs.
+      </p>
+
+      <div id="servers-feedback" class="feedback-msg" role="status"></div>
+
+      <button type="submit" class="btn-primary" id="btn-save-servers">Enregistrer</button>
+      <button type="button" class="btn-link" id="btn-default-servers">Revenir aux serveurs par défaut</button>
+    </form>
+
+    <p class="hint">
+      Seules les adresses en https:// sont acceptées : vos données financières ne circulent jamais en clair.<br>
+      Votre navigateur vous demandera d'autoriser l'extension à accéder à ces serveurs.
+    </p>
+  </main>
+
+  <script type="module" src="./src/options.ts"></script>
+</body>
+</html>
