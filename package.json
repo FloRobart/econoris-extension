@@ -1,6 +1,6 @@
 {
   "name": "econoris-extension",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Extension Chrome / Firefox pour ajouter rapidement des opérations dans Econoris.",
   "private": true,
   "scripts": {
