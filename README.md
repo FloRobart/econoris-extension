@@ -13,7 +13,17 @@ L'authentification passe par [FlorAccess](https://github.com/FloRobart/FlorAcces
 
 La demande en cours (email + `token`) est conservée dans `storage.session` : on peut fermer la popup pour aller lire ses emails, puis la rouvrir sur l'écran de saisie du code.
 
-**Reprise de la session du site** : si vous êtes connecté sur `app.econoris.fr`, le content script `src/content/econoris-sync.ts` lit le JWT de l'application web (`localStorage["flutter.jwt"]`) et le transmet à l'extension. Ce n'est fait que si l'extension n'a pas déjà une session valide, et jamais avec une session antérieure à une déconnexion volontaire de l'extension.
+**Reprise de la session du site** : si vous êtes connecté sur `app.econoris.fr`, le content script `src/content/econoris-sync.ts` lit le JWT de l'application web (`localStorage["flutter.jwt"]`) et le transmet à l'extension. Ce n'est fait que si l'extension n'a pas déjà une session valide, et jamais avec une session antérieure à une déconnexion volontaire de l'extension, ni avec des serveurs personnalisés : ils recevraient le JWT d'un autre serveur.
+
+### Serveurs
+
+Les adresses par défaut sont dans `src/config/config.ts` (`DEFAULT_SERVERS`). Comme dans l'application Android, chaque utilisateur peut les remplacer par les siennes, par exemple pour un Econoris auto-hébergé : lien « Serveur personnalisé » de l'écran de connexion, ou options de l'extension dans le menu du navigateur.
+
+- Il choisit deux adresses, en `https://` uniquement : l'API d'authentification (FlorAccess) et l'API Econoris.
+- Le navigateur lui demande alors d'autoriser l'accès à ces serveurs. Cet accès est retiré dès que l'extension ne les utilise plus.
+- Changer de serveurs déconnecte l'extension et efface les catégories : la session et les données d'un serveur ne sont jamais envoyées à un autre.
+
+Si vous publiez votre propre version de l'extension, changez aussi les adresses de `public/manifest.json` (`host_permissions` et `content_scripts`) et `WEB_APP_URL`.
 
 ### Stockage du JWT
 
@@ -21,10 +31,11 @@ La demande en cours (email + `token`) est conservée dans `storage.session` : on
 | --- | --- | --- |
 | JWT | `storage.local` de l'extension | Inaccessible aux pages web et aux autres extensions. Supprimé à l'expiration, sur une réponse 401 et à la déconnexion. |
 | Connexion en cours | `storage.session` | En mémoire uniquement, effacée à la fermeture du navigateur, inaccessible aux content scripts. |
-| Catégories | `storage.local` | Identiques pour tous les utilisateurs. Rechargées une fois par jour. |
+| Catégories | `storage.local` | Identiques pour tous les utilisateurs d'un serveur. Rechargées une fois par jour. |
 | 5 dernières catégories choisies | `storage.local` | Suggérées en premier. Supprimées à la déconnexion. |
+| Serveurs personnalisés | `storage.local` | Seulement si l'utilisateur en a choisi : sans eux, une mise à jour peut changer les adresses par défaut. |
 
-Les permissions sont limitées aux trois domaines Econoris / FlorAccess, et la CSP des pages de l'extension n'autorise les requêtes que vers les deux API.
+À l'installation, les permissions sont limitées aux trois domaines Econoris / FlorAccess. `optional_host_permissions` ne donne aucun accès : il permet seulement de demander celui des serveurs choisis par l'utilisateur. Comme leur adresse n'est pas connue à l'avance, la CSP des pages de l'extension autorise les requêtes vers toute adresse en HTTPS.
 
 Le bouton « Se déconnecter » déconnecte uniquement l'extension. `POST /users/logout` n'est pas appelé, car il déconnecte l'utilisateur de tous ses appareils.
 

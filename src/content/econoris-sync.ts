@@ -5,6 +5,9 @@
  * (préfixe du plugin shared_preferences, valeur encodée en JSON). Si l'extension n'a pas de session valide,
  * on reprend celle du site : l'utilisateur n'a pas à se reconnecter dans l'extension.
  *
+ * Never with the servers chosen by the user: this session comes from the default servers, and the
+ * extension would send it to other ones.
+ *
  * Ce fichier doit rester autonome (aucun import) : un content script ne peut pas charger de module ES,
  * un import créerait un chunk partagé avec la popup.
  */
@@ -14,9 +17,10 @@ export {};
   const ext: typeof chrome = (globalThis as typeof globalThis & { browser?: typeof chrome }).browser ?? chrome;
 
   const WEB_JWT_KEY = 'flutter.jwt';
-  /* Doivent rester identiques à CONFIG.TOKEN_STORAGE_KEY et CONFIG.WEB_SYNC_AFTER_STORAGE_KEY */
+  /* Doivent rester identiques aux clés de même nom dans CONFIG */
   const TOKEN_STORAGE_KEY = 'econoris_token';
   const WEB_SYNC_AFTER_STORAGE_KEY = 'econoris_web_sync_after';
+  const CUSTOM_SERVERS_STORAGE_KEY = 'econoris_custom_servers';
   const EXPIRATION_MARGIN_S = 30;
   const SYNC_INTERVAL_MS = 3000;
 
@@ -53,7 +57,9 @@ export {};
     const webJwt = readWebJwt();
     if (!isValid(webJwt)) return;
 
-    const stored = await ext.storage.local.get([TOKEN_STORAGE_KEY, WEB_SYNC_AFTER_STORAGE_KEY]);
+    const stored = await ext.storage.local.get([TOKEN_STORAGE_KEY, WEB_SYNC_AFTER_STORAGE_KEY, CUSTOM_SERVERS_STORAGE_KEY]);
+
+    if (stored[CUSTOM_SERVERS_STORAGE_KEY]) return;
 
     /* On ne remplace jamais une session valide de l'extension */
     if (isValid(stored[TOKEN_STORAGE_KEY])) return;
